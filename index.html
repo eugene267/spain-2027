@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="2027년 1월 13일–28일 바르셀로나 · 마드리드 · 세비야 · 포르투 · 리스본 여행 일정표">
+<meta name="description" content="2027년 1월 13일–28일 바르셀로나 · 마드리드 · 세비야 · 포르투 · 리스본 여행에서 갈 곳과 먹을 것">
 <title>España · Portugal 2027 원정대</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +53,7 @@
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 .wrap{max-width:880px;margin:0 auto;padding-inline:20px;padding-block:0 80px}
 h1,h2,h3{text-wrap:balance;margin:0}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
@@ -105,13 +105,13 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .b-list b::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
 .b-list small{color:var(--ink-3);font-family:var(--mono);font-size:11px}
 @media (max-width:560px){.b-list{grid-template-columns:repeat(2,1fr)}}
-.cost{font-size:12.5px;color:var(--ink-3);border-top:1px dashed var(--line);padding-top:8px}
-.cost summary{display:flex;align-items:center;gap:8px;width:fit-content;cursor:pointer;list-style:none;border-radius:4px}
+.cost{font-size:13px;color:var(--ink-3);border-top:1px dashed var(--line);padding-top:8px;margin-top:6px}
+.cost summary{display:flex;align-items:center;gap:6px;width:fit-content;min-height:32px;cursor:pointer;list-style:none;border-radius:4px}
 .cost summary::-webkit-details-marker{display:none}
-.cost summary::after{content:"⌄";font-size:14px}
-.cost[open] summary::after{content:"⌃"}
+.cost summary::after{content:"비용 내역";margin-left:4px;font-weight:600;color:var(--c)}
+.cost[open] summary::after{content:"접기"}
 .cost summary:focus-visible{outline:2px solid var(--c);outline-offset:3px}
-.cost-breakdown{display:flex;flex-wrap:wrap;gap:4px 14px;padding-top:6px}
+.cost-breakdown{display:flex;flex-wrap:wrap;gap:4px 14px;padding-block:4px}
 .cost b{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--ink)}
 
 /* FILTER */
@@ -120,7 +120,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .filter button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .filter button:focus-visible{outline:2px solid var(--bcn);outline-offset:2px}
 .filter{scrollbar-width:none}.filter::-webkit-scrollbar{display:none}
-.day,.city,.comments{scroll-margin-top:72px}
+.city,.ticket,.comments{scroll-margin-top:72px}
 
 /* CITY HEADER */
 .city{margin-top:48px;display:grid;gap:14px}
@@ -140,27 +140,34 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .stay-price b{font-family:var(--mono);font-size:16px;font-weight:600}
 .stay-price small{font-size:11px;color:var(--ink-3)}
 
-/* DAY */
-.days{display:grid}
-.day{display:grid;grid-template-columns:84px 1fr;gap:20px;padding-block:22px;border-top:1px solid var(--line)}
-.day.today{background:var(--soft);margin-inline:-14px;padding-inline:14px;border-radius:10px}
-.date{display:grid;align-content:start;gap:2px}
-.date b{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
-.date .month{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase}
-.day-comment{display:flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:4px;justify-self:start;margin:4px 0 0 -4px;padding:3px 4px;font:inherit;font-size:11px;font-weight:600;color:var(--c);background:none;border:0;border-radius:4px;cursor:pointer;white-space:nowrap}
-.day-comment:hover,.day-comment.on{background:var(--soft)}
-.day-comment:focus-visible{outline:2px solid var(--c);outline-offset:2px}
-.body{display:grid;gap:10px;min-width:0}
-.body h3{font-size:18px;font-weight:700;line-height:1.35}
-.plan{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.plan time{white-space:nowrap;font-family:var(--mono);font-size:12.5px;color:var(--ink-3);padding-top:2px;font-variant-numeric:tabular-nums}
 .chip{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:4px;margin-left:6px;vertical-align:1px;border:1px solid currentColor}
-.chip.book{color:var(--mad)}
-.chip.opt{color:var(--ink-3)}
 .chip.done{color:var(--grn)}
-.note{font-size:13px;color:var(--ink-3);border-left:2px solid var(--line);padding-left:10px}
-.shot{position:relative;margin:2px 0 4px;border-radius:10px;overflow:hidden;max-width:100%;background:var(--soft)}
-.shot img{display:block;width:100%;height:auto}
+.chip.wait{color:var(--mad)}
+
+/* PICKS */
+.city h3{font-size:18px;font-weight:700;line-height:1.35;margin-top:14px}
+.city h3 small{display:block;font-size:13px;font-weight:400;color:var(--ink-3);margin-top:2px}
+.picks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row dense;gap:20px 14px}
+@media (max-width:640px){.picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}}
+.stay-price{margin-left:auto}
+.item{display:grid;align-content:start;width:100%;padding:0;font:inherit;line-height:1.45;color:var(--ink);text-align:left;background:none;border:0;border-radius:10px;cursor:pointer}
+.item:focus-visible{outline:2px solid var(--c);outline-offset:4px}
+.item b{font-size:14.5px;font-weight:600}
+.item i{font-style:normal;font-size:12.5px;color:var(--ink-3)}
+.item small{font-size:13px;color:var(--ink-2)}
+.ph{position:relative;display:block;aspect-ratio:4/3;margin-bottom:8px;border-radius:10px;overflow:hidden;background:var(--soft)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.item.on .ph{outline:3px solid var(--c)}
+.tag,.add{position:absolute;padding:2px 8px;border-radius:5px;background:var(--surface);font-size:11.5px;font-weight:600;line-height:1.5}
+.tag{left:8px;top:8px}
+.tag.book{color:var(--mad)}
+.tag.opt{color:var(--ink-2)}
+.add{right:8px;bottom:8px;color:var(--c);opacity:0}
+.item:hover .add,.item:focus-visible .add,.item.on .add{opacity:1}
+@media (hover:none){.add{display:none}}
+.n{display:inline-block;margin-left:6px;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--c);border:1px solid currentColor;border-radius:999px;padding:0 6px;line-height:1.5}
+.n[hidden]{display:none}
+.opened{grid-column:1/-1;display:grid;gap:12px;min-width:0}
 
 /* TICKET */
 .ticket{margin-top:28px;display:grid;grid-template-columns:1fr auto;background:var(--surface);border-radius:12px;box-shadow:var(--shadow);position:relative;overflow:hidden}
@@ -182,8 +189,6 @@ h1,h2,h3{text-wrap:balance;margin:0}
   .ticket{grid-template-columns:1fr}
   .ticket .stub{border-left:0;border-top:2px dashed var(--line);display:flex;justify-content:space-between;align-items:center;text-align:left}
   .stub::before,.stub::after{display:none}
-  .day{grid-template-columns:58px 1fr;gap:14px}
-  .date b{font-size:28px}
   .tiles{width:88px;height:88px;top:28px}
 }
 
@@ -197,29 +202,14 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .panel ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .panel li{font-size:14px;color:var(--ink-2);display:grid;grid-template-columns:auto 1fr;gap:10px}
 .panel li .mono{font-size:12px;color:var(--ink-3);min-width:40px;padding-top:2px}
+#reserve .mono{min-width:62px}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--c,var(--ink-3));margin-top:9px}
 footer{margin-top:56px;font-size:12px;color:var(--ink-3);text-align:center;font-family:var(--mono)}
 .hidden-city{display:none}
-@media (prefers-reduced-motion:no-preference){.day,.ticket{transition:opacity .2s}}
 /* COMMENTS */
 :root{--grn:#2F8A57;--grn-soft:#DFF1E6}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--grn:#5CC08A;--grn-soft:#15301F}}
 :root[data-theme="dark"]{--grn:#5CC08A;--grn-soft:#15301F}
-.plan li{display:block}
-.item{display:grid;grid-template-columns:112px 1fr auto;gap:10px;align-items:start;width:calc(100% + 16px);margin-inline:-8px;padding:4px 8px;font:inherit;font-size:14.5px;line-height:1.6;color:var(--ink-2);text-align:left;background:none;border:0;border-radius:6px;cursor:pointer}
-@media (max-width:560px){
-  .item{grid-template-columns:minmax(0,1fr) auto;gap:2px 8px}
-  .item time{grid-column:1;grid-row:1}
-  .item>span:not(.aux){grid-column:1;grid-row:2}
-  .item .aux{grid-column:2;grid-row:1 / 3}
-}
-.item:hover,.item.on{background:var(--soft)}
-.item:focus-visible{outline:2px solid var(--c);outline-offset:0}
-.aux{display:flex;gap:6px;align-items:center;padding-top:3px}
-.add{font-size:11px;font-weight:600;color:var(--c);opacity:0;white-space:nowrap}
-.item:hover .add,.item.on .add,.item:focus-visible .add{opacity:1}
-.n{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--c);border:1px solid currentColor;border-radius:999px;padding:0 6px;line-height:1.5}
-@media (hover:none){.add{display:none}}
 .thread{display:grid;gap:10px}
 .t-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .t-list:empty{display:none}
@@ -233,7 +223,7 @@ footer{margin-top:56px;font-size:12px;color:var(--ink-3);text-align:center;font-
 .cm-meta time{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
 .cm-ref{font-size:12px;color:var(--ink-3);overflow-wrap:anywhere}
 .cm-text{font-size:14px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
-.ghost{justify-self:start;font:inherit;font-size:12.5px;font-weight:600;color:var(--c,var(--ink-2));background:none;border:1px dashed var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.ghost{justify-self:start;font:inherit;font-size:12.5px;font-weight:600;color:var(--c,var(--ink-2));background:none;border:1px dashed var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
 .ghost:hover{border-color:currentColor}
 .ghost:focus-visible{outline:2px solid var(--c,var(--bcn));outline-offset:2px}
 .composer{display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
@@ -307,37 +297,24 @@ img{max-width:100%}
     <section class="budget" id="budget" aria-label="예상 예산"></section>
   </header>
 
-  <nav class="filter" aria-label="도시 필터">
-    <button type="button" id="f-all" data-f="all" aria-pressed="true">전체 일정</button>
+  <nav class="filter" aria-label="지역 필터">
+    <button type="button" id="f-all" data-f="all" aria-pressed="true">전체</button>
     <button type="button" id="f-bcn" data-f="bcn" aria-pressed="false">바르셀로나</button>
     <button type="button" id="f-mad" data-f="mad" aria-pressed="false">마드리드</button>
     <button type="button" id="f-svq" data-f="svq" aria-pressed="false">세비야</button>
     <button type="button" id="f-opo" data-f="opo" aria-pressed="false">포르투</button>
     <button type="button" id="f-lis" data-f="lis" aria-pressed="false">리스본</button>
-    <button type="button" id="f-move" data-f="move" aria-pressed="false">이동만 보기</button>
+    <button type="button" id="f-move" data-f="move" aria-pressed="false">이동</button>
   </nav>
 
-  <main id="timeline"></main>
+  <main id="regions"></main>
 
   <section class="info">
     <h2>출발 전에 챙길 것</h2>
     <div class="grid2">
       <div class="panel">
         <h3>미리 예약해야 하는 것</h3>
-        <ul>
-          <li><span class="mono">숙소</span><span>리스본만 예약 요청 후 호스트 수락 대기. 나머지 숙소는 예약 완료</span></li>
-          <li><span class="mono">1/14</span><span>카탈루냐 음악당 투어 · 피카소 미술관</span></li>
-          <li><span class="mono">1/15</span><span>사그라다 파밀리아 (몇 주 전 매진) · 카사 바트요</span></li>
-          <li><span class="mono">1/16</span><span>카사 비센스 · 구엘 공원</span></li>
-          <li><span class="mono">1/18</span><span>마드리드 왕궁 · 프라도 미술관</span></li>
-          <li><span class="mono">1/19</span><span>마드리드 ↔ 세고비아 왕복 기차</span></li>
-          <li><span class="mono">1/20</span><span>세비야 플라멩코 공연</span></li>
-          <li><span class="mono">1/21</span><span>세비야 알카사르 · 대성당</span></li>
-          <li><span class="mono">1/23</span><span>포르투 포트와인 셀러 투어</span></li>
-          <li><span class="mono">1/24</span><span>포르투 → 리스본 기차</span></li>
-          <li><span class="mono">1/25</span><span>리스본 파두 공연 식당</span></li>
-          <li><span class="mono">1/26</span><span>카사 밀라 밤 투어</span></li>
-        </ul>
+        <ul id="reserve"></ul>
       </div>
       <div class="panel">
         <h3>1월 날씨</h3>
@@ -380,7 +357,7 @@ img{max-width:100%}
         <h3 id="c-title">의견</h3>
         <select id="c-filter" aria-label="의견 걸러보기"></select>
       </div>
-      <div class="thread" data-day=""><button type="button" class="ghost" data-target="">＋ 일정 전체에 대한 의견</button><div class="slot"></div></div>
+      <div class="thread"><button type="button" class="ghost" data-target="">＋ 여행 전체 의견</button><div class="slot"></div></div>
       <ul class="c-list" id="c-list"><li class="c-empty">불러오는 중…</li></ul>
     </div>
   </section>
@@ -390,220 +367,203 @@ img{max-width:100%}
 
 <script>
 const C={bcn:{c:'var(--bcn)',s:'var(--bcn-soft)'},mad:{c:'var(--mad)',s:'var(--mad-soft)'},svq:{c:'var(--svq)',s:'var(--svq-soft)'},opo:{c:'var(--opo)',s:'var(--opo-soft)'},lis:{c:'var(--lis)',s:'var(--lis-soft)'},pek:{c:'var(--pek)',s:'var(--pek-soft)'}};
-// 숙소 금액은 Airbnb 3명 합계 표시액(10/27–28), tax는 관광세 추정액. in–out 사이의 밤에 1인 몫을 나눠 넣음
-const CITIES={
-  pek:{key:'pek',name:'Beijing',ko:'기내 1박',facts:[['환승','11시간 20분']]},
-  bcn1:{key:'bcn',name:'Barcelona',ko:'3박',facts:[['기온','5–14°'],['일몰','약 17:40']],
-    stay:{name:'커플을 위한 이상적인 객실',url:'https://www.airbnb.co.kr/rooms/24392074',desc:'바달로나 · 카탈루냐 광장까지 약 8.5km',price:448627,tax:144000,in:14,out:17,booked:true}},
-  mad:{key:'mad',name:'Madrid',ko:'3박',facts:[['기온','3–11°'],['일몰','약 18:10']],
-    stay:{name:'알리시아의 아파트',desc:'아토차역 약 1.3km',price:423455,tax:0,in:17,out:20,booked:true}},
-  svq:{key:'svq',name:'Sevilla',ko:'1박',facts:[['기온','6–16°'],['일몰','약 18:15']],
-    stay:{name:'레몬 트리 코너',url:'https://www.airbnb.co.kr/rooms/53877073',desc:'산타 후스타역 약 0.5km',price:155465,tax:0,in:20,out:21,booked:true}},
-  opo:{key:'opo',name:'Porto',ko:'2박',facts:[['기온','5–14°'],['일몰','약 17:40']],
-    stay:{name:'아스가르드 아파트먼트 101',desc:'상벤투역 약 0.3km',price:205805,tax:28800,in:22,out:24,booked:true}},
-  lis:{key:'lis',name:'Lisboa',ko:'2박',facts:[['기온','8–15°'],['일몰','약 17:45']],
-    stay:{name:'야외 공간을 갖춘 편안함과 평온함',desc:'아로이우스 · 난방 없음 표기라 호스트에게 히터 확인',price:180635,tax:38400,in:24,out:26,req:true}},
-  bcn2:{key:'bcn',name:'Barcelona',ko:'1박',facts:[],
-    stay:{name:'Sercotel Barcelona El Prat',url:'https://www.airbnb.co.kr/rooms/1644124202990432706',desc:'공항까지 약 4km, 택시',price:221468,tax:14400,in:26,out:27,booked:true}}
-};
-const won=n=>'₩'+n.toLocaleString('ko-KR');
-const stayHTML=s=>`<div class="stay"><div class="stay-main"><b>${s.url?`<a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)}<span class="chip ${s.booked?'done':'opt'}">${s.booked?'예약 완료':s.req?'수락 대기':'예약 전'}</span></b><small>${esc(s.desc)}</small></div>
-  <div class="stay-price"><b>${won(s.price)}</b><small>3명 합계${s.tax?` · 관광세 약 ${won(s.tax)} 별도`:''}</small></div></div>`;
-// 예산: 1인 기준. 각 날의 cost는 [교통, 입장·공연, 식비] 유로 추정치(2026-10 웹 시세, 선택 일정 제외)
+// 예산: 1인 기준. cost는 그 지역의 [교통, 입장·공연, 식비] 유로 추정치 합계(2026-10 웹 시세, '시간 되면' 제외)
+// 숙소 금액은 Airbnb 3명 합계 표시액(10/27–28), tax는 관광세 추정액
 const EUR=1600;          // €1 = ₩1,600 가정
 const FLIGHT=775500+129500; // 에어차이나 왕복 + TAP 리스본→바르셀로나, 결제 완료 1인 금액
-const krw=n=>won(Math.round(n/100)*100);
-// [comment time key, text, chip, displayed start - end]
-const PLAN=[
- {sec:'pek',ticket:{kind:'Flight',from:['GMP','김포'],to:['PEK','베이징 서우두 T3'],info:'14:25 → 15:45 · 위탁 23kg, 기내 5kg · 짐은 바르셀로나까지 연결',stub:['1/13','수요일']}},
- {d:13,dow:'수',sec:'pek',cost:[0,0,15],title:'베이징에서 11시간 환승',plan:[
-   ['12:00','점심',null,'12:00 - 13:00'],
-   ['15:45','베이징 서우두 T3 도착, 환승 수속',null,'15:45 - 16:45'],
-   ['18:00','저녁',null,'18:00 - 19:00'],
-   ['저녁','PP카드 있으면 T3E BGS Premier Lounge','opt','19:00 - 21:00'],
-   ['밤','게이트 근처에서 쉬면서 대기',null,'21:00 - 02:00']],
-   note:'공항 밖으로 나가려면 출발 전에 무비자·환승 조건 확인.'},
- {sec:'bcn1',ticket:{kind:'Flight',from:['PEK','베이징'],to:['BCN','엘 프라트 T1'],info:'03:05 → 08:05 · 시내까지 에어로버스 약 35분',stub:['1/14','목요일']}},
- {d:14,dow:'목',sec:'bcn1',cost:[10,0,45],title:'보케리아 시장과 고딕 지구',plan:[
-   ['09:30','시내 짐 보관 서비스에 캐리어 맡기기',null,'09:30 - 10:00'],
-   ['10:30','카탈루냐 광장에서 람블라스 거리 걸어보기',null,'10:30 - 11:30'],
-   ['12:00','보케리아 시장 구경하고 현지 음식으로 점심 먹기',null,'12:00 - 13:00'],
-   ['13:30','고딕 지구 골목과 바르셀로나 대성당 외관 둘러보기',null,'13:30 - 14:30'],
-   ['15:00','산타 마리아 델 마르 성당 외관 보고 엘 보른 카페에서 쉬기',null,'15:00 - 16:30'],
-   ['대신','카페 대신 피카소 미술관 관람하기','opt','15:00 - 16:30'],
-   ['17:00','짐 찾아서 바달로나 숙소로',null,'17:00 - 18:00'],
-   ['19:00','저녁',null,'19:00 - 20:00']]},
- {d:15,dow:'금',sec:'bcn1',cost:[5,99,45],img:'sagrada',title:'사그라다 파밀리아, 캄노우와 카사 바트요',plan:[
-   ['11:00','사그라다 파밀리아 내부 관람하기','book','11:00 - 12:30'],
-   ['13:00','점심',null,'13:00 - 14:00'],
-   ['14:30','캄노우의 FC 바르셀로나 박물관 둘러보기','book','14:30 - 16:00'],
-   ['17:30','카사 바트요 내부 둘러보기','book','17:30 - 18:45'],
-   ['19:00','그라시아 거리의 건축 외관 보며 걷기',null,'19:00 - 19:45'],
-   ['20:00','타파스로 저녁 먹기',null,'20:00 - 21:00']]},
- {d:16,dow:'토',sec:'bcn1',cost:[5,40,45],img:'guell',title:'카사 비센스, 구엘 공원과 벙커 전망',plan:[
-   ['11:00','카사 비센스 내부 둘러보기','book','11:00 - 12:00'],
-   ['12:30','그라시아 동네에서 점심 먹고 쉬기',null,'12:30 - 13:30'],
-   ['14:00','구엘 공원 산책하며 가우디 건축 보기','book','14:00 - 15:30'],
-   ['15:45','걸어서 벙커 델 카르멜로',null,'15:45 - 16:30'],
-   ['16:30','벙커 델 카르멜에서 시내 전망 보기',null,'16:30 - 17:15'],
-   ['17:15','유적 구역에서 나오기',null,'17:15 - 17:30'],
-   ['18:30','저녁',null,'18:30 - 19:30']]},
- {sec:'mad',ticket:{kind:'Train',from:['BCN','Sants'],to:['MAD','Atocha'],info:'10:36 → 13:53 · 대형 캐리어 포함 · 출발 30분 전 검사',stub:['1/17','일요일']}},
- {d:17,dow:'일',sec:'mad',cost:[41,0,45],title:'솔 광장과 마요르 광장, 그란비아의 밤',plan:[
-   ['10:00','체크아웃, 택시로 산츠역',null,'09:00 - 10:00'],
-   ['13:00','점심',null,'12:00 - 13:00'],
-   ['14:00','마드리드 도착, 숙소 체크인',null,'14:00 - 15:00'],
-   ['16:30','솔 광장에서 마요르 광장까지 구시가지 걷기',null,'16:30 - 17:10'],
-   ['17:15','간식: 오징어 샌드위치',null,'17:15 - 17:35'],
-   ['17:45','그란비아 거리 옷가게 들러 옷 사기',null,'17:45 - 19:00'],
-   ['19:00','그란비아 거리 야경 보기',null,'19:00 - 19:30'],
-   ['20:00','저녁',null,'20:00 - 21:00'],
-   ['21:15','산히네스에서 초코라테 콘 추로스 먹기','opt','21:15 - 21:35']]},
- {d:18,dow:'월',sec:'mad',cost:[3,33,45],img:'palace',title:'마드리드 왕궁과 프라도 미술관',plan:[
-   ['11:00','마드리드 왕궁 내부 관람하기','book','11:00 - 12:45'],
-   ['13:00','알무데나 대성당 외관 둘러보기',null,'13:00 - 13:15'],
-   ['13:30','점심',null,'13:30 - 14:30'],
-   ['14:30','레티로 공원 걸으며 크리스탈 궁전 보기',null,'14:30 - 15:15'],
-   ['15:30','프라도 미술관 대표 작품 감상하기','book','15:30 - 17:30'],
-   ['18:00','시벨레스 광장 둘러보기',null,'18:00 - 18:30'],
-   ['20:00','저녁: 라 라티나 카바 바하 거리 타파스',null,'20:00 - 21:30']]},
- {d:19,dow:'화',sec:'mad',cost:[40,11,55],title:'세고비아 수도교와 알카사르',plan:[
-   ['09:00','차마르틴역으로 이동해 세고비아 기차 타기',null,'09:00 - 10:30'],
-   ['10:30','세고비아 기오마르역에서 버스로 시내 이동',null,'10:30 - 11:00'],
-   ['11:00','로마 수도교 보고 구시가지 걷기',null,'11:00 - 11:45'],
-   ['12:00','세고비아 대성당 둘러보기',null,'12:00 - 13:00'],
-   ['13:30','코치니요로 점심 먹기',null,'13:30 - 14:30'],
-   ['15:00','알카사르 성 내부 둘러보기','book','15:00 - 16:30'],
-   ['17:00','세고비아 기오마르역으로 이동해 마드리드로',null,'17:00 - 19:00'],
-   ['20:00','마드리드에서 저녁',null,'20:00 - 21:00']]},
- {sec:'svq',ticket:{kind:'Train',from:['MAD','Puerta de Atocha'],to:['SVQ','Santa Justa'],info:'12:25 → 15:04 · 대형 캐리어 포함 · 출발 30분 전 도착',stub:['1/20','수요일']}},
- {d:20,dow:'수',sec:'svq',cost:[35,0,45],img:'plaza',title:'세비야 반나절과 베티스 경기',plan:[
-   ['09:00','체크아웃, 아토차역으로',null,'10:45 - 11:30'],
-   ['13:00','점심',null,'11:30 - 12:15'],
-   ['12:30','세비야 도착, 숙소에 짐 맡기기',null,'15:05 - 15:40'],
-   ['14:30','스페인 광장 → 마리아 루이사 공원',null,'16:00 - 17:30'],
-   ['17:30','산타 크루스 골목 산책',null,'17:45 - 18:30'],
-   ['18:30','저녁',null,'18:30 - 19:30'],
-   ['19:45','라 카르투하 경기장으로 이동',null,'19:45 - 20:30'],
-   ['21:00','레알 베티스 vs 아스날 챔피언스리그 경기 보기','book','21:00 - 23:00'],
-   ['23:00','숙소로 돌아오기',null,'23:00 - 00:00']]},
- {d:21,dow:'목',sec:'svq',cost:[55,53.5,45],img:'alcazar',title:'알카사르, 대성당, 플라멩코와 밤버스',plan:[
-   ['09:30','세비야 알카사르','book','09:30 - 11:30'],
-   ['12:00','체크아웃, 숙소에 짐 맡기기',null,'12:00 - 12:15'],
-   ['12:30','세비야 대성당 + 히랄다 탑','book','12:30 - 14:00'],
-   ['14:00','점심',null,'14:00 - 15:00'],
-   ['15:00','황금의 탑 보고 강변 따라 걷기',null,'15:00 - 15:30'],
-   ['15:30','트리아나 다리 건너 트리아나 시장, 도자기 거리',null,'15:30 - 17:00'],
-   ['17:30','메트로폴 파라솔(라스 세타스) 전망대에서 일몰','opt','17:30 - 18:30'],
-   ['19:00','플라멩코 공연','book','19:00 - 20:00'],
-   ['20:15','저녁',null,'20:15 - 21:15'],
-   ['밤','짐 찾아서 야간버스 탑승',null,'22:30 - 23:30']]},
- {sec:'opo',ticket:{kind:'Bus',from:['SVQ','산타 후스타역'],to:['OPO','캄파냐 터미널'],info:'23:30 → 11:45 · 리스본 세테 리오스 환승 1시간 · 화물 25kg',stub:['1/21','목요일']}},
- {d:22,dow:'금',sec:'opo',cost:[5,10,40],title:'포르투 도착, 리베이라 강변',plan:[
-   ['아침','포르투 도착, 상벤투역 락커나 짐 보관 앱에 캐리어 맡기기',null,'11:45 - 12:30'],
-   ['12:30','점심',null,'12:30 - 13:30'],
-   ['09:00','상벤투역 아줄레주 구경',null,'13:30 - 14:00'],
-   ['11:00','렐루 서점','opt','14:00 - 15:00'],
-   ['15:00','숙소 체크인 후 쉬기',null,'15:00 - 16:30'],
-   ['14:00','리베이라 강변, 동 루이스 1세 다리 건너기',null,'16:45 - 17:45'],
-   ['20:00','저녁: 프란세지냐',null,'20:00 - 21:00']]},
- {d:23,dow:'토',sec:'opo',cost:[3,20,40],title:'가이아 와이너리와 일몰',plan:[
-   ['10:00','클레리구스 탑 → 볼량 시장',null,'10:00 - 12:00'],
-   ['12:30','점심',null,'12:30 - 13:30'],
-   ['14:00','빌라 노바 드 가이아 포트와인 셀러 투어·시음','book','14:00 - 16:00'],
-   ['17:00','모루 정원(Jardim do Morro)에서 일몰',null,'17:00 - 18:00'],
-   ['20:00','리베이라 강변 저녁',null,'20:00 - 21:00']]},
- {sec:'lis',ticket:{kind:'Train',from:['OPO','Campanhã'],to:['LIS','Santa Apolónia · Oriente'],info:'약 3시간 · 오전 일찍',stub:['1/24','일요일']}},
- {d:24,dow:'일',sec:'lis',cost:[38,18,40],title:'리스본 도착, 벨렝',plan:[
-   ['08:00','체크아웃, 캄파냥역에서 기차',null,'08:00 - 11:00'],
-   ['11:00','리스본 도착, 역 락커에 짐 맡기기',null,'11:00 - 11:30'],
-   ['12:30','벨렝: 제로니무스 수도원','book','12:30 - 14:00'],
-   ['14:00','점심',null,'14:00 - 15:00'],
-   ['15:00','파스테이스 드 벨렝에서 에그타르트',null,'15:00 - 15:45'],
-   ['15:50','벨렝 탑 외관 보기',null,'15:50 - 16:20'],
-   ['17:00','짐 찾아서 숙소 체크인',null,'17:00 - 18:00'],
-   ['18:00','바이샤 거리 걸어 코메르시우 광장 보기',null,'18:00 - 18:45'],
-   ['19:00','저녁',null,'19:00 - 20:00']],
-   note:'제로니무스 수도원·벨렝 탑은 월요일 휴관.'},
- {d:25,dow:'월',sec:'lis',cost:[12,20,55],title:'신트라 페나 궁전과 파두',plan:[
-   ['09:00','호시우역에서 기차로 신트라',null,'09:00 - 09:45'],
-   ['10:00','434번 버스로 페나 궁전 입구',null,'10:00 - 10:30'],
-   ['10:30','페나 공원 걸어 올라가 궁전 내부 둘러보기','book','10:30 - 12:30'],
-   ['12:45','무어인의 성','opt','12:45 - 13:45'],
-   ['14:00','신트라 마을로 내려와 점심',null,'14:00 - 15:00'],
-   ['15:15','기차로 리스본 돌아오기',null,'15:15 - 16:00'],
-   ['18:00','세뇨라 두 몬트 전망대에서 일몰',null,'18:00 - 18:30'],
-   ['20:30','저녁: 알파마 파두 식당','book','20:30 - 22:30']],
-   note:'페나 궁전은 입장 시간 지정 예매. 공원 입구에서 궁전까지 걸어서 약 30분.'},
- {sec:'bcn2',ticket:{kind:'Flight',from:['LIS','리스본 T1'],to:['BCN','엘 프라트 T1'],info:'10:50 → 13:45 · 위탁 23kg, 기내 10kg',stub:['1/26','화요일']}},
- {d:26,dow:'화',sec:'bcn2',cost:[15,39,45],title:'그라시아 거리와 카사 밀라의 밤',plan:[
-   ['08:00','체크아웃, 지하철로 리스본 공항',null,'08:00 - 09:00'],
-   ['13:45','엘 프라트 도착, 짐 찾아 Sercotel에 체크인',null,'13:45 - 14:45'],
-   ['15:00','점심',null,'15:00 - 16:00'],
-   ['16:30','그라시아 거리 건축 외관 구경하고 카페에서 쉬기',null,'16:30 - 17:15'],
-   ['17:30','원하면 주변에서 1시간 이내 쇼핑','opt','17:30 - 18:30'],
-   ['19:00','카사 밀라 밤 투어로 내부와 옥상 둘러보기','book','19:00 - 20:30'],
-   ['21:00','카탈루냐 음식으로 마지막 저녁 먹기',null,'21:00 - 22:00']]},
- {d:27,dow:'수',sec:'bcn2',cost:[8,0,15],title:'Adiós',plan:[
-   ['08:00','체크아웃, 택시로 공항 T1 (출발 3시간 전)',null,'08:00 - 08:45'],
-   ['공항','택스 리펀드 먼저 처리하고 짐 부치기',null,'09:00 - 10:30'],
-   ['점심','기내에서 점심',null,'13:00 - 14:00'],
-   ['저녁','기내에서 저녁',null,'19:00 - 20:00']]},
- {sec:'end',ticket:{kind:'Flight',from:['BCN','바르셀로나'],to:['GMP','김포'],info:'11:30 → 베이징 05:30 · 환승 4시간 25분 · 09:55 → 김포 13:05',stub:['1/27','수요일']}}
-];
-const CHIP={book:['예약필수','book'],opt:['선택','opt']};
-// 사진: Wikimedia Commons
-const WM='https://thumb.wikimedia.org/wikipedia/commons/thumb/';
-const IMG={
-  palace:{src:WM+'9/9b/Palacio_Real_de_Madrid_Julio_2016_%28cropped%29.jpg/960px-Palacio_Real_de_Madrid_Julio_2016_%28cropped%29.jpg',w:960,h:726,alt:'마드리드 왕궁 정면'},
-  alcazar:{src:WM+'c/c9/Sevilla-2-2_%2848040287512%29-edit.jpg/960px-Sevilla-2-2_%2848040287512%29-edit.jpg',w:960,h:720,alt:'세비야 알카사르 정원과 궁전'},
-  plaza:{src:WM+'3/39/Seville%2C_Plaza_de_Espa%C3%B1a_%2838625005691%29_%28edited%29.jpg/960px-Seville%2C_Plaza_de_Espa%C3%B1a_%2838625005691%29_%28edited%29.jpg',w:960,h:762,alt:'세비야 스페인 광장'},
-  sagrada:{src:WM+'7/74/Sagrada_Familia_March_2015-10a.jpg/960px-Sagrada_Familia_March_2015-10a.jpg',w:960,h:722,alt:'사그라다 파밀리아 내부 천장'},
-  guell:{src:WM+'c/cb/Park_G%C3%BCell_02.jpg/960px-Park_G%C3%BCell_02.jpg',w:960,h:724,alt:'구엘 공원 입구의 가우디 건물'}
+const PEK_FOOD=15;       // 1/13 베이징 환승 때 식비(유로)
+// go: [이름, 사진, 한 줄, 표시] · eat: [이름, 사진, 현지 이름, 한 줄] · trip: 당일치기 · book: 갈 곳 말고 예약할 것
+// 이름은 의견과 이어지는 키라서, 의견이 달린 뒤에 바꾸면 타일의 의견 수가 끊긴다
+const REGIONS={
+ bcn:{ko:'바르셀로나',name:'Barcelona',facts:[['기온','5–14°'],['일몰','약 17:40']],cost:[43,178,195],
+  stays:[
+   {when:'1/14–17',name:'커플을 위한 이상적인 객실',url:'https://www.airbnb.co.kr/rooms/24392074',desc:'바달로나 · 카탈루냐 광장까지 약 8.5km',price:448627,tax:144000,booked:true},
+   {when:'1/26–27',name:'Sercotel Barcelona El Prat',url:'https://www.airbnb.co.kr/rooms/1644124202990432706',desc:'공항까지 약 4km, 택시',price:221468,tax:14400,booked:true}],
+  go:[
+   ['사그라다 파밀리아','7/74/Sagrada_Familia_March_2015-10a.jpg','몇 주 전 매진','book'],
+   ['카사 바트요','f/f0/Casa_Batll%C3%B3%2C_Barcelona%2C_Spain.jpg','','book'],
+   ['카사 밀라','d/de/Casa_Mil%C3%A0%2C_general_view.jpg','내부와 옥상을 도는 밤 투어','book'],
+   ['그라시아 거리','8/86/Barcelona_Spain_-_panoramio.jpg','건축 외관 · 카페 · 쇼핑'],
+   ['카사 비센스','c/cc/Gaud%C3%AD_-_Casa_Vicens.JPG','','book'],
+   ['그라시아 동네','0/08/Barcelona_-_Gr%C3%A0cia._Carrer_de_la_Perla.jpg','점심 먹고 쉬기'],
+   ['구엘 공원','c/cb/Park_G%C3%BCell_02.jpg','가우디 건축 · 산책','book'],
+   ['벙커 델 카르멜','b/b8/Vista_Barcelona_des_del_Tur%C3%B3_de_la_Rovira.jpg','시내 전망 · 17:30에 닫음'],
+   ['카탈루냐 광장 · 람블라스 거리','0/0c/La_Rambla_-_panoramio_%281%29.jpg'],
+   ['보케리아 시장','b/be/La_Boqueria.JPG','구경하면서 점심'],
+   ['고딕 지구','e/e2/Carrer_del_Bisbe_de_Barcelona_001.jpg','골목 산책'],
+   ['바르셀로나 대성당','b/b8/Catedral_de_Barcelona_%289248804702%29.jpg','외관만 보기'],
+   ['산타 마리아 델 마르 성당','0/06/Santa_Maria_del_Mar%2C_Barcelona_03.jpg','외관만 보기'],
+   ['엘 보른','7/78/Passeig_del_Born_Barcelona_Catalonia.JPG','카페에서 쉬기'],
+   ['피카소 미술관','1/1b/Palau_del_Bar%C3%B3_de_Castellet_Montcada%2C_17.jpg','','opt'],
+   ['캄노우','7/71/Barcelona_274.JPG','FC 바르셀로나 박물관','book']],
+  eat:[
+   ['칼솟','7/72/Cal%C3%A7ots_i_romesco.jpg','Calçots','겨울 제철 대파구이와 견과류 소스'],
+   ['판 콘 토마테','f/f1/Pan_con_Tumaca.jpg','Pa amb tomàquet','토마토를 문지른 빵'],
+   ['해산물 빠에야','e/e7/Paella_de_Marisco_Valencia.jpg','Paella de marisco'],
+   ['피데우아','a/a4/Fideua_-_xurde.jpg','Fideuà','쌀 대신 짧은 면을 넣은 빠에야'],
+   ['아로스 네그로','d/d0/Arr%C3%B2s_Negre_-_Font_d%27En_Corts.jpg','Arròs negre','오징어 먹물 빠에야'],
+   ['에스칼리바다','9/98/Escalivada_al_restaurant_Dolceta_2_%28Barcelona%29.jpg','Escalivada','구운 가지 · 피망 · 양파'],
+   ['수케트 데 페시','b/bd/Suquet_de_peix.jpg','Suquet de peix','생선 감자 스튜'],
+   ['크레마 카탈라나','4/49/Food_in_Catalonia_06.jpg','Crema catalana','설탕을 태워 굳힌 커스터드']]},
+ mad:{ko:'마드리드',name:'Madrid',facts:[['기온','3–11°'],['일몰','약 18:10']],cost:[84,44,145],book:['세고비아 왕복 기차'],
+  stays:[{when:'1/17–20',name:'알리시아의 아파트',desc:'아토차역 약 1.3km',price:423455,tax:0,booked:true}],
+  go:[
+   ['마드리드 왕궁','9/9b/Palacio_Real_de_Madrid_Julio_2016_%28cropped%29.jpg','','book'],
+   ['알무데나 대성당','c/c1/Almudena_2022_-_overview.jpg','외관만 보기'],
+   ['마요르 광장','d/d2/Madrid_Plaza_Mayor_%2848733706273%29.jpg'],
+   ['라 라티나 카바 바하 거리','0/02/Calle_de_la_Cava_Baja_%28Madrid%291.jpg','타파스 저녁'],
+   ['솔 광장','f/fb/2026-09-03_-_Puerta_del_Sol_in_Madrid_Spain.jpg'],
+   ['그란비아','9/92/Gran_V%C3%ADa_%28Madrid%29_1.jpg','옷가게 · 야경'],
+   ['시벨레스 광장','a/aa/Cibeles_desde_el_Ayuntamiento_%28Madrid%29_%2814203354114%29.jpg'],
+   ['프라도 미술관','6/68/Museo_del_Prado_2016_%2825185969599%29.jpg','','book'],
+   ['레티로 공원','3/37/Estanque_del_Retiro_%28945097728%29.jpg']],
+  eat:[
+   ['오징어 샌드위치','7/7e/Bocata_de_calamares_La_Gamba_de_ORO.jpg','Bocadillo de calamares','마요르 광장 근처에서'],
+   ['추로스와 초콜릿','e/e3/Chocolate_con_churros_20180604_094957.jpg','Chocolate con churros','산히네스(San Ginés)에서'],
+   ['우에보스 로토스','4/42/Detalle-Huevos_Rotos.JPG','Huevos rotos','감자튀김과 반숙 달걀'],
+   ['코시도 마드릴레뇨','3/39/CocidoMadrile%C3%B1o.jpg','Cocido madrileño','고기 병아리콩 스튜'],
+   ['파타타스 브라바스','1/16/Patatas_bravas_madrid.jpg','Patatas bravas','매콤한 소스를 뿌린 감자튀김'],
+   ['하몽 크로케타','0/06/Croquetas-Jam%C3%B3n-Riofr%C3%ADo.jpg','Croquetas de jamón','생햄 크림 크로켓'],
+   ['감바스 알 아히요','6/65/Gambas_al_ajillo.jpg','Gambas al ajillo','마늘 올리브유 새우'],
+   ['토르티야 에스파뇰라','c/c0/Tortilla_de_Patatas_%28Corte_transversal%29.jpg','Tortilla española','두툼한 감자 오믈렛']],
+  trip:{ko:'세고비아',how:'차마르틴역에서 기차, 기오마르역에서 시내까지 버스',
+   go:[
+    ['로마 수도교 · 구시가지','f/f4/Aqueduct_of_Segovia_08.jpg'],
+    ['세고비아 대성당','7/7e/Catedral_de_Santa_Mar%C3%ADa_de_Segovia_-_01.jpg','내부 관람'],
+    ['세고비아 알카사르','e/e5/Segovia_-_Alc%C3%A1zar_de_Segovia_22_2017-10-24.jpg','성 내부 관람','book']],
+   eat:[['코치니요 아사도','0/07/Cochinillo_asado-Madrid.jpg','Cochinillo asado','새끼 돼지 통구이']]}},
+ svq:{ko:'세비야',name:'Sevilla',facts:[['기온','6–16°'],['일몰','약 18:15']],cost:[90,53.5,90],
+  stays:[{when:'1/20–21',name:'레몬 트리 코너',url:'https://www.airbnb.co.kr/rooms/53877073',desc:'산타 후스타역 약 0.5km',price:155465,tax:0,booked:true}],
+  go:[
+   ['알카사르','c/c9/Sevilla-2-2_%2848040287512%29-edit.jpg','궁전과 정원','book'],
+   ['세비야 대성당 · 히랄다 탑','2/2b/Sevilla_Cathedral_-_Southeast.jpg','','book'],
+   ['산타 크루스','2/2c/Calle_juder%C3%ADa_2023An002.jpg','골목 산책'],
+   ['스페인 광장 · 마리아 루이사 공원','b/b6/Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg'],
+   ['황금의 탑','4/4c/Torre_del_Oro%2C_Guadalquivir%2C_Sevilla.jpg','강변 산책'],
+   ['트리아나','7/7a/Sevilla-3-12_%2848040411218%29.jpg','다리 건너 시장 · 도자기 거리'],
+   ['메트로폴 파라솔(라스 세타스)','e/e4/Metropolparasolnov2011001.jpg','전망대에서 일몰','opt'],
+   ['플라멩코 공연','8/86/Flamenco_en_el_Palacio_Andaluz%2C_Sevilla%2C_Espa%C3%B1a%2C_2015-12-06%2C_DD_20.JPG','1/21(목) 19:00','book'],
+   ['레알 베티스 vs 아스날','a/ae/Betis_Girona_23_nov_2025_003.jpg','1/20(수) 21:00 · 라 카르투하 경기장','book']],
+  eat:[
+   ['하몽 이베리코','d/d3/Jam%C3%B3n_servido_en_un_plato%2C_Sevilla%2C_Espa%C3%B1a%2C_2015.JPG','Jamón ibérico','이베리코 돼지 생햄'],
+   ['살모레호','e/eb/Salmorejo_cordobes.jpg','Salmorejo','걸쭉한 토마토 냉수프'],
+   ['라보 데 토로','4/48/Rabo_de_toro-Estofado_%2801%29.JPG','Rabo de toro','소꼬리 와인 찜'],
+   ['세크레토 이베리코','c/cf/SecretoIberico-22032010060.jpg','Secreto ibérico','마블링 많은 돼지 어깨살 구이'],
+   ['페스카이토 프리토','2/29/Frito_gaditano-_2009.jpg','Pescaíto frito','작은 생선 튀김'],
+   ['꿀 가지튀김','9/9c/Berenjenas_con_Miel.jpg','Berenjenas con miel'],
+   ['시금치 병아리콩 조림','e/eb/GarbanzosConEspinacas.jpg','Espinacas con garbanzos'],
+   ['위스키 소스 돼지 안심','d/d5/Solomillo_al_whisky.JPG','Solomillo al whisky']]},
+ opo:{ko:'포르투',name:'Porto',facts:[['기온','5–14°'],['일몰','약 17:40']],cost:[8,30,80],book:['리스본행 기차'],
+  stays:[{when:'1/22–24',name:'아스가르드 아파트먼트 101',desc:'상벤투역 약 0.3km',price:205805,tax:28800,booked:true}],
+  go:[
+   ['상벤투역','8/82/Estaci%C3%B3n_de_tren_S%C3%A3o_Bento%2C_Oporto%2C_Portugal%2C_2019-06-02%2C_DD_06.jpg','아줄레주(타일 벽화)'],
+   ['렐루 서점','5/5b/Stairs_in_Livraria_Lello_49.jpg','','opt'],
+   ['클레리구스 탑','c/ca/Vitoria-Igreja_e_Torre_dos_Cl%C3%A9rigos_%281%29_%28cropped%29.jpg'],
+   ['볼량 시장','1/1a/Interior_of_Mercado_do_Bolh%C3%A3o_081.jpg'],
+   ['리베이라 강변','a/af/Cais_da_Ribeira%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_10.JPG','산책 · 저녁'],
+   ['동 루이스 1세 다리','5/5c/Dom_Lu%C3%ADs_Bridge%2C_Porto_%2810247552584%29_edited.jpg','걸어서 건너기'],
+   ['포트와인 셀러','f/fb/Cave_do_Vinho_do_Porto_03.jpg','빌라 노바 드 가이아 · 투어와 시음','book'],
+   ['모루 정원','9/95/Jardim_do_Morro%2C_Vila_Nova_de_Gaia%2C_Portugal%2C_2012-05-09%2C_DD_01.JPG','Jardim do Morro · 일몰']],
+  eat:[
+   ['프란세지냐','4/41/Francesinha_especial_42.jpg','Francesinha','치즈와 맥주 소스를 덮은 고기 샌드위치'],
+   ['비파나','3/37/Bifana_on_a_plate.jpg','Bifana','양념 돼지고기 샌드위치'],
+   ['돼지 다리살 샌드위치','d/d4/Tradicional_sandes_de_pernil_da_Casa_Guedes.jpg','Sandes de pernil','Casa Guedes에서'],
+   ['대구 감자 오븐구이','5/5d/Bacalhau_%C3%A0_Gomes_de_S%C3%A1.jpg','Bacalhau à Gomes de Sá'],
+   ['문어구이','7/7f/Polvo_a_lagareiro.jpg','Polvo à lagareiro'],
+   ['케일 감자 수프','6/69/Caldo_verde.jpg','Caldo verde']]},
+ lis:{ko:'리스본',name:'Lisboa',facts:[['기온','8–15°'],['일몰','약 17:45']],cost:[50,38,95],book:['숙소 수락 확인'],
+  stays:[{when:'1/24–26',name:'야외 공간을 갖춘 편안함과 평온함',desc:'아로이우스 · 난방 없음 표기라 호스트에게 히터 확인',price:180635,tax:38400}],
+  go:[
+   ['제로니무스 수도원','0/0e/1502_legte_K%C3%B6nig_Manuel_I._den_Grundstein_f%C3%BCr_das_Hieronymus_Kloster_in_Lissabon._06.jpg','월요일 휴관','book'],
+   ['벨렝 탑','f/fa/Bel%C3%A9m_Tower_in_Lisbon%2C_Portugal.jpg','외관만 보기'],
+   ['바이샤 거리 · 코메르시우 광장','d/d2/Arco_Triunfal_da_Rua_Augusta_from_Pra%C3%A7a_do_Com%C3%A9rcio_41.jpg'],
+   ['세뇨라 두 몬트 전망대','d/db/Lisbon_from_Miradouro_da_Senhora_do_Monte.jpg','일몰'],
+   ['알파마 파두 식당','0/03/Celeste_Rodrigues.jpg','포르투갈 민요를 들으며 저녁','book']],
+  eat:[
+   ['에그타르트','0/0c/Pasteis_de_Belem.jpg','Pastel de nata','파스테이스 드 벨렝(Pastéis de Belém)에서'],
+   ['해물밥','f/fc/Seafood_Rice%2C_Arroz_de_Marisco.jpg','Arroz de marisco'],
+   ['대구 감자채 볶음','3/39/Bacalhau_a_Bras.jpg','Bacalhau à Brás'],
+   ['마늘 고수 조개찜','b/b0/Am%C3%AAijoas_%C3%A0_Bulh%C3%A3o_Pato.jpg','Amêijoas à Bulhão Pato'],
+   ['진지냐','c/c1/Lissabon-Ginjinha-12-2011-gje.jpg','Ginjinha','체리 술']],
+  trip:{ko:'신트라',how:'호시우역에서 기차 약 40분, 신트라역에서 페나 궁전까지 434번 버스',
+   go:[
+    ['페나 궁전','3/3e/Sintra_-_Palacio_da_Pena_%2820332995770%29.jpg','입장 시간 지정 · 공원 입구에서 걸어서 약 30분','book'],
+    ['무어인의 성','2/28/Castelo_dos_Mouros._Sintra%2C_Portugal.jpg','','opt'],
+    ['신트라 마을','b/bf/Sintra%2C_part_of_the_historic_centre.jpg','점심']],
+   eat:[['트라베세이루 · 케이자다','7/79/Travesseiro_de_Sintra_and_Queijada_de_Sintra_bakery_pastries_in_Sintra%2C_Portugal_%2855139884975%29.jpg','Travesseiro · Queijada','아몬드 크림 페이스트리 · 치즈 타르트']]}}
 };
-const shot=i=>`<figure class="shot"><img src="${i.src}" width="${i.w}" height="${i.h}" alt="${escA(i.alt)}" loading="lazy" decoding="async"${i.pos?` style="object-position:${i.pos}"`:''}></figure>`;
+// 이동과 지역을 여행 순서대로 늘어놓은 것. info 첫 줄은 시각·짐 규정, 둘째 줄은 그날 챙길 것
+const FLOW=[
+ {to:'pek',kind:'Flight',from:['GMP','김포'],dest:['PEK','베이징 서우두 T3'],day:['1/13','수요일'],
+  info:['14:25 → 15:45 · 위탁 23kg, 기내 5kg · 짐은 바르셀로나까지 연결','환승 11시간 20분 · PP카드 있으면 T3E BGS Premier Lounge · 공항 밖으로 나가려면 출발 전에 무비자·환승 조건 확인']},
+ {to:'bcn',kind:'Flight',from:['PEK','베이징'],dest:['BCN','엘 프라트 T1'],day:['1/14','목요일'],
+  info:['03:05 → 08:05 · 시내까지 에어로버스 약 35분','캐리어는 숙소 체크인 전까지 시내 짐 보관소에']},
+ 'bcn',
+ {to:'mad',kind:'Train',from:['BCN','Sants'],dest:['MAD','Atocha'],day:['1/17','일요일'],
+  info:['10:36 → 13:53 · 대형 캐리어 포함 · 출발 30분 전 검사','숙소에서 산츠역까지 택시, 09:00쯤 출발']},
+ 'mad',
+ {to:'svq',kind:'Train',from:['MAD','Puerta de Atocha'],dest:['SVQ','Santa Justa'],day:['1/20','수요일'],
+  info:['12:25 → 15:04 · 대형 캐리어 포함 · 출발 30분 전 도착']},
+ 'svq',
+ {to:'opo',kind:'Bus',from:['SVQ','산타 후스타역'],dest:['OPO','캄파냐 터미널'],day:['1/21','목요일'],
+  info:['23:30 → 11:45 · 리스본 세테 리오스 환승 1시간 · 화물 25kg','캐리어는 체크아웃할 때 숙소에 맡기고 22:30쯤 찾기 · 포르투에서는 체크인 전까지 상벤투역 락커나 짐 보관 앱']},
+ 'opo',
+ {to:'lis',kind:'Train',from:['OPO','Campanhã'],dest:['LIS','Santa Apolónia · Oriente'],day:['1/24','일요일'],
+  info:['약 3시간 · 오전 일찍','캐리어는 숙소 체크인 전까지 도착한 역 락커에']},
+ 'lis',
+ {to:'bcn',kind:'Flight',from:['LIS','리스본 T1'],dest:['BCN','엘 프라트 T1'],day:['1/26','화요일'],
+  info:['10:50 → 13:45 · 위탁 23kg, 기내 10kg','리스본 공항까지 지하철, 08:00쯤 출발']},
+ {to:'pek',kind:'Flight',from:['BCN','바르셀로나'],dest:['GMP','김포'],day:['1/27','수요일'],
+  info:['11:30 → 베이징 05:30 · 환승 4시간 25분 · 09:55 → 김포 13:05','숙소에서 공항까지 택시, 출발 3시간 전 도착 · 택스 리펀드는 짐 부치기 전에']}
+];
+const won=n=>'₩'+n.toLocaleString('ko-KR');
+const krw=n=>won(Math.round(n/100)*100);
 const esc=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
 const escA=s=>esc(s).replace(/"/g,'&quot;');
+// 사진: Wikimedia Commons
+const pic=p=>`https://thumb.wikimedia.org/wikipedia/commons/thumb/${p}/500px-${p.slice(5)}`;
+const TAG={book:'예약필수',opt:'시간 되면'};
+const stayHTML=s=>`<div class="stay"><div class="stay-main"><b>${s.url?`<a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)}<span class="chip ${s.booked?'done':'wait'}">${s.booked?'예약 완료':'수락 대기'}</span></b><small>${s.when} · ${esc(s.desc)}</small></div>
+  <div class="stay-price"><b>${won(s.price)}</b><small>3명 합계${s.tax?` · 관광세 약 ${won(s.tax)} 별도`:''}</small></div></div>`;
+const tile=(r,name,img,local,desc,tag)=>`<li><button type="button" class="item" data-target="${escA(r.ko+' · '+name)}" aria-expanded="false">
+  <span class="ph"><img src="${pic(img)}" width="500" height="375" alt="" loading="lazy" decoding="async">${tag?`<span class="tag ${tag}">${TAG[tag]}</span>`:''}<span class="add">＋ 의견</span></span>
+  <b>${esc(name)}<span class="n" hidden></span></b>${local?`<i>${esc(local)}</i>`:''}${desc?`<small>${esc(desc)}</small>`:''}</button></li>`;
+const goTiles=(r,list)=>list.map(([name,img,desc,tag])=>tile(r,name,img,'',desc,tag)).join('');
+const eatTiles=(r,list)=>list.map(([name,img,local,desc])=>tile(r,name,img,local,desc)).join('');
+const threadHTML=(target,label)=>`<div class="thread"><ul class="t-list"></ul><button type="button" class="ghost" data-target="${escA(target)}">＋ ${label} 의견</button><div class="slot"></div></div>`;
+const costOf=r=>({stay:r.stays.reduce((a,s)=>a+(s.price+s.tax)/3,0),move:r.cost[0]*EUR,ticket:r.cost[1]*EUR,food:r.cost[2]*EUR});
 
+function ticketHTML(t){
+  const col=C[t.to],key=`이동 · ${t.from[0]} → ${t.dest[0]}`;
+  return `<article class="ticket" id="t${t.day[0].split('/')[1]}" data-city="move" data-key="${key}" style="--c:${col.c};--soft:${col.s}">
+    <div class="main"><div class="t-kind">${t.kind}</div>
+      <div class="t-route"><b>${t.from[0]}<small>${esc(t.from[1])}</small></b><span class="arrow"></span><b style="color:${col.c}">${t.dest[0]}<small>${esc(t.dest[1])}</small></b></div>
+      ${t.info.map(x=>`<div class="t-info">${esc(x)}</div>`).join('')}</div>
+    <div class="stub"><b class="mono">${t.day[0]}</b><span>${t.day[1]}</span></div>
+    ${threadHTML(key,'이동 관련')}</article>`;
+}
+function regionHTML(key){
+  const r=REGIONS[key],col=C[key],c=costOf(r),t=r.trip;
+  return `<section class="city" id="${key}" data-city="${key}" data-key="${r.ko}" aria-label="${r.ko}" style="--c:${col.c};--soft:${col.s}">
+    <div class="city-top"><h2>${r.name}</h2>
+    <div class="facts">${r.facts.map(f=>`<span>${f[0]} <b>${f[1]}</b></span>`).join('')}</div></div>
+    ${r.stays.map(stayHTML).join('')}
+    <h3>갈 곳</h3><ul class="picks">${goTiles(r,r.go)}</ul>
+    <h3>먹을 것</h3><ul class="picks">${eatTiles(r,r.eat)}</ul>
+    ${t?`<h3>${t.ko} 당일치기<small>${t.how}</small></h3><ul class="picks">${goTiles(r,t.go)}${eatTiles(r,t.eat)}</ul>`:''}
+    <details class="cost"><summary>1인 <b>${krw(c.stay+c.move+c.ticket+c.food)}</b></summary><div class="cost-breakdown">${[['숙박','stay'],['교통','move'],['입장·공연','ticket'],['식비','food']].map(([l,k])=>`<span>${l} ${krw(c[k])}</span>`).join('')}</div></details>
+    ${threadHTML(r.ko,r.ko)}</section>`;
+}
 function render(){
-  const root=document.getElementById('timeline');
-  let html='',cur=null,open=false;
-  const sum={stay:0,move:0,ticket:0,food:0};
-  const close=()=>{if(open){html+='</div></section>';open=false;}};
-  for(const p of PLAN){
-    const key=p.sec==='end'?'pek':CITIES[p.sec].key, col=C[key];
-    if(p.ticket){
-      close();
-      const t=p.ticket,td=Number(t.stub[0].split('/')[1]);
-      html+=`<article class="ticket" id="t${td}" data-city="move" style="--c:${col.c};--soft:${col.s}">
-        <div class="main"><div class="t-kind">${esc(t.kind)}</div>
-          <div class="t-route"><b>${t.from[0]}<small>${esc(t.from[1])}</small></b><span class="arrow"></span><b style="color:${col.c}">${t.to[0]}<small>${esc(t.to[1])}</small></b></div>
-          <div class="t-info">${esc(t.info)}</div></div>
-        <div class="stub"><b class="mono">${t.stub[0]}</b><span>${t.stub[1]}</span></div>
-        <div class="thread" data-day="${td}"><ul class="t-list"></ul><button type="button" class="ghost" data-target="이동 ${t.from[0]} → ${t.to[0]}">＋ 이동 관련 의견</button><div class="slot"></div></div></article>`;
-      continue;
-    }
-    if(cur!==p.sec){
-      close();cur=p.sec;const c=CITIES[p.sec];
-      html+=`<section class="city" data-city="${c.key}" style="--c:${col.c};--soft:${col.s}">
-        <div class="city-top"><h2>${c.name}</h2>
-        <div class="facts">${c.facts.map(f=>`<span>${esc(f[0])} <b>${esc(f[1])}</b></span>`).join('')}</div></div>${c.stay?stayHTML(c.stay):''}<div class="days">`;
-      open=true;
-    }
-    const st=CITIES[p.sec].stay;
-    const c={stay:st&&p.d>=st.in&&p.d<st.out?(st.price+st.tax)/(st.out-st.in)/3:0,move:p.cost[0]*EUR,ticket:p.cost[1]*EUR,food:p.cost[2]*EUR};
-    for(const k in c)sum[k]+=c[k];
-    const costHTML=`<details class="cost"><summary aria-label="1월 ${p.d}일 1인 ${krw(c.stay+c.move+c.ticket+c.food)} 비용 내역"><b>1인 ${krw(c.stay+c.move+c.ticket+c.food)}</b></summary><div class="cost-breakdown">${[['숙박','stay'],['교통','move'],['입장·공연','ticket'],['식비','food']].filter(([,k])=>c[k]).map(([l,k])=>`<span>${l} ${krw(c[k])}</span>`).join('')}</div></details>`;
-    html+=`<article class="day" id="d${p.d}" data-date="2027-01-${p.d}">
-      <div class="date"><b>${p.d}</b><button type="button" class="day-comment" data-target="" aria-label="1월 ${p.d}일 전체 의견"><span>＋ 의견</span><span class="n" hidden></span></button></div>
-      <div class="body"><h3>${esc(p.title)}</h3>${p.img?shot(IMG[p.img]):''}<ul class="plan">${p.plan.map(([t,x,c,range])=>`<li><button type="button" class="item" data-target="${escA(t+' '+x)}"><time>${esc(range)}</time><span>${esc(x)}${c?`<span class="chip ${CHIP[c][1]}">${CHIP[c][0]}</span>`:''}</span><span class="aux"><span class="n" hidden></span><span class="add">＋ 의견</span></span></button></li>`).join('')}</ul>
-      ${p.note?`<div class="note">${esc(p.note)}</div>`:''}
-      ${costHTML}
-      <div class="thread" data-day="${p.d}"><ul class="t-list"></ul><div class="slot"></div></div></div></article>`;
-  }
-  close();
-  root.innerHTML=html;
+  document.getElementById('regions').innerHTML=FLOW.map(x=>typeof x==='string'?regionHTML(x):ticketHTML(x)).join('');
 
+  document.getElementById('reserve').innerHTML=Object.entries(REGIONS).map(([key,r])=>{
+    const names=[...r.go,...(r.trip?r.trip.go:[])].filter(g=>g[3]==='book').map(g=>g[0]);
+    return `<li><span class="mono">${r.ko}</span><span>${esc([...names,...(r.book||[])].join(', '))}</span></li>`;
+  }).join('');
+
+  const sum={stay:0,move:0,ticket:0,food:PEK_FOOD*EUR};
+  for(const r of Object.values(REGIONS)){const c=costOf(r);for(const k in c)sum[k]+=c[k];}
   const parts=[['국제선 항공','var(--ink-3)',FLIGHT],['숙박','var(--mad)',sum.stay],['현지 교통','var(--svq)',sum.move],['입장·공연','var(--bcn)',sum.ticket],['식비','var(--grn)',sum.food]];
   const total=parts.reduce((a,x)=>a+x[2],0);
   document.getElementById('budget').innerHTML=`<h2>전체 예상 예산</h2>
@@ -613,29 +573,33 @@ function render(){
 }
 render();
 
-// D-day & today highlight
+// D-day
 (function(){
   const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   const start=new Date(2027,0,13),end=new Date(2027,0,28),day=864e5;
   const el=document.getElementById('dday'),lb=document.getElementById('dday-label');
   const diff=Math.round((start-today)/day);
   if(diff>0){el.textContent='D-'+diff;lb.textContent='출발까지';}
-  else if(today<=end){el.textContent='Day '+(1-diff);lb.textContent='여행 중!';
-    const d=document.getElementById('d'+today.getDate());if(d)d.classList.add('today');}
+  else if(today<=end){el.textContent='Day '+(1-diff);lb.textContent='여행 중!';}
   else{el.textContent='완료';lb.textContent='다녀왔음';}
 })();
 
 // filter
 (function(){
-  const btns=[...document.querySelectorAll('.filter button')];
+  const nav=document.querySelector('.filter'),main=document.getElementById('regions');
+  const btns=[...nav.querySelectorAll('button')];
   function apply(f){
     btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
-    document.querySelectorAll('#timeline > [data-city]').forEach(el=>{
+    document.querySelectorAll('#regions > [data-city]').forEach(el=>{
       el.classList.toggle('hidden-city',!(f==='all'||el.dataset.city===f));
     });
     try{localStorage.setItem('spain-filter',f)}catch(e){}
   }
-  btns.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.f)));
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    apply(b.dataset.f);
+    const top=main.getBoundingClientRect().top+scrollY-nav.offsetHeight-20;
+    if(scrollY>top)scrollTo(0,top);
+  }));
   let saved='all';try{saved=localStorage.getItem('spain-filter')||'all'}catch(e){}
   apply(btns.some(b=>b.dataset.f===saved)?saved:'all');
 })();
@@ -648,13 +612,14 @@ const COMMENTS_API='https://script.google.com/macros/s/AKfycbyFjO7ohvOi5uNP4ol7O
   const $=id=>document.getElementById(id);
   const NAMES=['세찬','윤우','유진'];
   const PCOL={'세찬':'mad','윤우':'svq','유진':'grn'};
-  const DOW={13:'수',14:'목',15:'금',16:'토',17:'일',18:'월',19:'화',20:'수',21:'목',22:'금',23:'토',24:'일',25:'월',26:'화',27:'수'};
-  const cityOf=d=>d<=13?'pek':d<=16?'bcn':d<=19?'mad':d<=21?'svq':d<=23?'opo':d<=25?'lis':'bcn';
   const pStyle=n=>{const k=PCOL[n];return k?`--p:var(--${k});--p-soft:var(--${k}-soft)`:'--p:var(--ink-3);--p-soft:var(--line)'};
   const av=n=>`<i class="av" style="${pStyle(n)}" aria-hidden="true">${esc(String(n).charAt(0))}</i>`;
-  const isMove=t=>String(t||'').startsWith('이동 ');
   const ready=COMMENTS_API.startsWith('https://');
   const fmt=t=>{const d=new Date(t);return isNaN(d)?'':`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+  // 의견 대상: '' 여행 전체 / '바르셀로나' / '바르셀로나 · 구엘 공원' / '이동 · GMP → PEK'
+  const split=t=>{const i=t.indexOf(' · ');return i<0?[t,'']:[t.slice(0,i),t.slice(i+3)]};
+  const hosts=[...document.querySelectorAll('.city, .ticket')];
+  const hostOf=t=>hosts.find(h=>t===h.dataset.key||t.startsWith(h.dataset.key+' · '));
   let all=[],me='';
   try{me=localStorage.getItem('spain-me')||''}catch(e){}
   if(!NAMES.includes(me))me='';
@@ -667,34 +632,40 @@ const COMMENTS_API='https://script.google.com/macros/s/AKfycbyFjO7ohvOi5uNP4ol7O
     <textarea id="cp-text" maxlength="500" aria-label="의견 내용" placeholder="예: 이거 빼고 톨레도 가자 / 여기 꼭 가고 싶음 / 근처 맛집 추천"></textarea>
     <input class="hp" id="cp-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="cp-foot"><div class="status" id="cp-status" role="status"></div><div class="cp-btns"><button type="button" class="ghost" id="cp-cancel">취소</button><button type="submit" class="btn" id="cp-send">등록</button></div></div>`;
+  const row=document.createElement('li');row.className='opened';
   let cur=null;
 
-  function refLabel(day,target){
-    const d=Number(day);
-    if(!d)return '<b>일정 전체</b>';
-    const dl=`1/${d} (${DOW[d]||''})`;
-    return target?`<b>${esc(target)}</b> · ${dl}`:`<b>${dl} 하루 전체</b>`;
+  function refLabel(t){
+    const [region,spot]=split(t);
+    if(region==='이동')return `<b>${esc(spot)}</b> 이동`;
+    return spot?`<b>${esc(spot)}</b>`:`<b>${esc(region||'여행')}</b> 전체`;
   }
-  function open(thread,day,target,btn){
-    document.querySelectorAll('.item.on, .day-comment.on').forEach(el=>el.classList.remove('on'));
-    if(btn&&btn.matches('.item, .day-comment'))btn.classList.add('on');
-    cur={day:String(day||''),target:target||''};
-    thread.querySelector('.slot').appendChild(cp);
-    $('cp-ref').innerHTML=refLabel(day,target)+'에 대한 의견';
+  function open(btn){
+    close();
+    const target=btn.dataset.target;
+    cur={target,btn};
+    if(btn.matches('.item')){
+      btn.classList.add('on');btn.setAttribute('aria-expanded','true');
+      row.innerHTML=`<ul class="t-list">${all.filter(c=>c.target===target).map(c=>cmHTML(c,'','')).join('')}</ul>`;
+      row.appendChild(cp);
+      btn.closest('li').after(row);
+    }else btn.closest('.thread').querySelector('.slot').appendChild(cp);
+    $('cp-ref').innerHTML=refLabel(target)+'에 대한 의견';
     const st=$('cp-status');st.textContent='';st.className='status';
     cp.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     (cp.querySelector('input[name=who]:checked')?$('cp-text'):$('who-0')).focus({preventScroll:true});
   }
   function close(){
-    document.querySelectorAll('.item.on, .day-comment.on').forEach(el=>el.classList.remove('on'));
-    cp.remove();cur=null;
+    if(!cur)return;
+    const b=cur.btn;
+    cp.remove();row.remove();cur=null;
+    if(b.matches('.item')){b.classList.remove('on');b.setAttribute('aria-expanded','false');}
+    b.focus({preventScroll:true});
   }
   document.addEventListener('click',e=>{
-    const el=e.target.closest('.item, .day-comment, .ghost[data-target]');
+    const el=e.target.closest('.item, .ghost[data-target]');
     if(!el)return;
-    if(el.matches('.item, .day-comment')&&el.classList.contains('on')){close();return;}
-    const thread=el.matches('.item, .day-comment')?el.closest('.day').querySelector('.thread'):el.closest('.thread');
-    open(thread,thread.dataset.day,el.dataset.target,el);
+    if(el.classList.contains('on'))close();else open(el);
   });
   cp.addEventListener('click',e=>{if(e.target.id==='cp-x'||e.target.id==='cp-cancel')close();});
   cp.addEventListener('change',e=>{if(e.target.name==='who'){me=e.target.value;try{localStorage.setItem('spain-me',me)}catch(err){}}});
@@ -709,7 +680,7 @@ const COMMENTS_API='https://script.google.com/macros/s/AKfycbyFjO7ohvOi5uNP4ol7O
     if(!ready){st.textContent='댓글 서버가 아직 연결되지 않았어요.';st.classList.add('err');return;}
     send.disabled=true;st.textContent='등록 중…';
     try{
-      const r=await fetch(COMMENTS_API,{method:'POST',body:JSON.stringify({name:who.value,day:cur.day,target:cur.target,text,website:$('cp-hp').value})});
+      const r=await fetch(COMMENTS_API,{method:'POST',body:JSON.stringify({name:who.value,day:'',target:cur.target,text,website:$('cp-hp').value})});
       const j=await r.json();
       if(!j.ok)throw new Error(j.error||'fail');
       $('cp-text').value='';
@@ -724,27 +695,27 @@ const COMMENTS_API='https://script.google.com/macros/s/AKfycbyFjO7ohvOi5uNP4ol7O
   const opt=(v,t)=>`<option value="${v}">${t}</option>`;
   filter.innerHTML=opt('all','전체 보기')
     +`<optgroup label="사람">${NAMES.map(n=>opt('p:'+n,n)).join('')}</optgroup>`
-    +`<optgroup label="날짜">${opt('d:','일정 전체')}${Object.keys(DOW).map(d=>opt('d:'+d,`1/${d} (${DOW[d]})`)).join('')}</optgroup>`;
+    +`<optgroup label="지역">${opt('r:','여행 전체')}${[...Object.values(REGIONS).map(r=>r.ko),'이동'].map(n=>opt('r:'+n,n)).join('')}</optgroup>`;
   filter.addEventListener('change',drawList);
 
-  function cmHTML(c,withDay){
-    const d=Number(c.day);let chip='';
-    if(withDay&&d){const k=cityOf(d);chip=`<a class="c-day" href="#${isMove(c.target)?'t':'d'}${d}" style="--c:var(--${k});--soft:var(--${k}-soft)">1/${d} ${DOW[d]||''}</a>`;}
-    const ref=c.target?`<div class="cm-ref">↳ ${esc(c.target)}</div>`:(withDay||!d?'':`<div class="cm-ref">↳ 하루 전체</div>`);
-    return `<li class="cm" style="${pStyle(c.name)}">${av(c.name)}<div class="cm-body"><div class="cm-meta"><b>${esc(c.name)}</b>${chip}<time>${fmt(c.t)}</time></div>${ref}<div class="cm-text">${esc(c.text)}</div></div></li>`;
+  const cmHTML=(c,chip,ref)=>`<li class="cm" style="${pStyle(c.name)}">${av(c.name)}<div class="cm-body"><div class="cm-meta"><b>${esc(c.name)}</b>${chip}<time>${fmt(c.t)}</time></div>${ref?`<div class="cm-ref">↳ ${esc(ref)}</div>`:''}<div class="cm-text">${esc(c.text)}</div></div></li>`;
+  function listItem(c){
+    const [region,spot]=split(c.target),host=hostOf(c.target);
+    return host?cmHTML(c,`<a class="c-day" href="#${host.id}" style="${host.getAttribute('style')}">${esc(region)}</a>`,spot):cmHTML(c,'',c.target);
   }
   function drawList(){
     const f=filter.value;
-    const rows=all.filter(c=>f==='all'||(f.startsWith('p:')&&c.name===f.slice(2))||(f.startsWith('d:')&&String(c.day||'')===f.slice(2))).slice().reverse();
+    const rows=all.filter(c=>f==='all'||(f.startsWith('p:')&&c.name===f.slice(2))||(f.startsWith('r:')&&split(c.target)[0]===f.slice(2))).slice().reverse();
     $('c-title').textContent=`의견 ${all.length}개`;
-    list.innerHTML=rows.length?rows.map(c=>cmHTML(c,true)).join(''):`<li class="c-empty">${all.length?'조건에 맞는 의견이 없어요.':'아직 의견이 없어요. 일정 한 줄을 눌러 첫 의견을 남겨보세요.'}</li>`;
+    list.innerHTML=rows.length?rows.map(listItem).join(''):`<li class="c-empty">${all.length?'조건에 맞는 의견이 없어요.':'아직 의견이 없어요.'}</li>`;
   }
+  // 필터로 숨긴 지역이면 전체로 바꾼 뒤 이동
+  list.addEventListener('click',e=>{const a=e.target.closest('.c-day');if(a&&document.querySelector(a.hash).matches('.hidden-city'))$('f-all').click();});
   function drawThreads(){
-    document.querySelectorAll('.day, .ticket').forEach(host=>{
-      const d=host.id.slice(1),move=host.id[0]==='t';
-      const mine=all.filter(c=>String(c.day)===d&&isMove(c.target)===move);
-      const tl=host.querySelector('.t-list');if(tl)tl.innerHTML=mine.map(c=>cmHTML(c,false)).join('');
-      host.querySelectorAll('.item, .day-comment').forEach(b=>{
+    hosts.forEach(host=>{
+      const mine=all.filter(c=>hostOf(c.target)===host);
+      host.querySelector('.thread .t-list').innerHTML=mine.map(c=>cmHTML(c,'',c.target===host.dataset.key?'':split(c.target)[1])).join('');
+      host.querySelectorAll('.item').forEach(b=>{
         const n=mine.filter(c=>c.target===b.dataset.target).length,el=b.querySelector('.n');
         el.hidden=!n;el.textContent=n;
       });
